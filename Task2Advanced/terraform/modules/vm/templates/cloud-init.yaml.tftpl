@@ -1,0 +1,17 @@
+#cloud-config
+users:
+  - name: ${ssh_user}
+    groups: sudo
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+%{ if data_disk_enabled ~}
+fs_setup:
+  - label: data
+    filesystem: ext4
+    device: ${data_device}
+    overwrite: false
+mounts:
+  - ["LABEL=data", "${mount_point}", "ext4", "defaults,nofail", "0", "2"]
+%{ endif ~}

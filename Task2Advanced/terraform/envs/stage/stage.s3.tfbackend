@@ -1,0 +1,16 @@
+# Параметры backend для окружения stage (без секретов).
+# Отдельный бакет на окружение: ключ доступа stage не дает доступа к state других сред.
+bucket = "future20-tfstate-stage"
+key    = "infra/vm/terraform.tfstate"
+region = "ru-central1"
+
+# Блокировка state через lock-файл в самом бакете (Terraform >= 1.10, DynamoDB не нужен).
+use_lockfile = true
+
+# Совместимость с S3-API, отличным от AWS (MinIO, Yandex Object Storage).
+use_path_style              = true
+skip_credentials_validation = true
+skip_region_validation      = true
+skip_requesting_account_id  = true
+skip_metadata_api_check     = true
+skip_s3_checksum            = true
